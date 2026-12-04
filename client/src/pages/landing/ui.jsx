@@ -17,11 +17,11 @@ export const Line = ({ children, style }) => (
 export const Head = ({ n, eyebrow, l1, l2, lead }) => (
   <div>
     <p className="dn-m text-xs uppercase tracking-widest" style={{ color: TEAL }}>{n} · {eyebrow}</p>
-    <h2 className="dn-d font-extrabold text-4xl sm:text-6xl leading-[1] max-w-3xl mt-4">
+    <h2 className="dn-d font-extrabold text-3xl sm:text-5xl lg:text-6xl leading-[1.02] max-w-3xl mt-3 sm:mt-4">
       <Line>{l1}</Line>
       {l2 && <Line style={{ color: TEAL }}>{l2}</Line>}
     </h2>
-    {lead && <p className="mt-5 max-w-2xl text-base sm:text-lg opacity-75 leading-relaxed">{lead}</p>}
+    {lead && <p className="mt-4 sm:mt-5 max-w-2xl text-sm sm:text-base lg:text-lg opacity-75 leading-relaxed">{lead}</p>}
   </div>
 );
 
@@ -37,7 +37,7 @@ export const Bullets = ({ items }) => (
   </ul>
 );
 
-export const Panel = ({ children, className = "", pad = "p-7" }) => (
+export const Panel = ({ children, className = "", pad = "p-5 sm:p-7" }) => (
   <div className="rounded-3xl shadow-sm h-full" style={{ background: IV2, border: `1px solid ${INK}1a` }}>
     <div className={`h-full ${pad}`}>
       <div className={className}>{children}</div>

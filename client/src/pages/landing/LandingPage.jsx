@@ -58,7 +58,7 @@ export default function LandingPage() {
   }, []);
 
   return (
-    <div className="dn min-h-screen antialiased" style={{ background: IV, color: INK }}>
+    <div className="dn min-h-screen overflow-x-clip antialiased" style={{ background: IV, color: INK }}>
       <style>{FONTS}</style>
       <Cursor />
 

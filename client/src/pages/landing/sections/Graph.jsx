@@ -40,7 +40,7 @@ export default function Graph() {
   const n = NODES[sel];
 
   return (
-    <div className="grid lg:grid-cols-[1fr_320px] gap-8 items-center">
+    <div className="grid lg:grid-cols-[1fr_320px] gap-6 lg:gap-8 items-center">
       <div className="relative">
         <svg viewBox="0 0 600 330" className="w-full h-auto" role="img" aria-label="Service dependency graph">
           {EDGES.map(([a, b], i) => {
@@ -95,12 +95,12 @@ export default function Graph() {
                     />
                   )}
                   <motion.rect
-                    x={p.x - 62} y={p.y - 18} width={124} height={36} rx={18} strokeWidth={1.5}
+                    x={p.x - 68} y={p.y - 20} width={136} height={40} rx={20} strokeWidth={1.5}
                     animate={{ fill: active ? CORAL : lit ? IV : "#0F4A46" }}
                     stroke={lit || active ? CORAL : IV}
                     strokeOpacity={lit || active ? 1 : 0.3}
                   />
-                  <text x={p.x} y={p.y + 4.5} textAnchor="middle" fontSize="12.5" className="dn-m font-medium" fill={active || lit ? INK : IV}>
+                  <text x={p.x} y={p.y + 4.5} textAnchor="middle" fontSize="13.5" className="dn-m font-medium" fill={active || lit ? INK : IV}>
                     {p.label}
                   </text>
                 </motion.g>
@@ -108,6 +108,28 @@ export default function Graph() {
             );
           })}
         </svg>
+
+        {/* Quick-tap node pills for small screens */}
+        <div className="mt-3 flex flex-wrap gap-1.5 sm:hidden" role="group" aria-label="Select a service">
+          {Object.entries(NODES).map(([id, p]) => {
+            const active = id === sel;
+            return (
+              <button
+                key={id}
+                type="button"
+                onClick={() => setSel(id)}
+                className="dn-m text-[11px] px-2.5 py-1 rounded-full border transition-colors"
+                style={{
+                  background: active ? CORAL : "rgba(16,33,31,0.35)",
+                  color: active ? INK : IV,
+                  borderColor: active ? CORAL : "rgba(243,238,232,0.22)",
+                }}
+              >
+                {p.label}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       <AnimatePresence mode="wait">
@@ -117,7 +139,7 @@ export default function Graph() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -12 }}
           transition={{ duration: 0.22, ease }}
-          className="space-y-4 rounded-2xl p-6 glass-dark text-white shadow-2xl"
+          className="space-y-4 rounded-2xl p-4 sm:p-6 glass-dark text-white shadow-2xl transform-gpu"
         >
           <div className="flex items-center justify-between">
             <h3 className="dn-m text-lg font-semibold flex items-center gap-2">

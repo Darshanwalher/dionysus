@@ -9,6 +9,7 @@
  */
 import { useId, useRef, useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Plus } from "lucide-react";
 import useSectionAnim from "../useSectionAnim";
 import { INK, CORAL, ease } from "../theme";
@@ -66,7 +67,7 @@ export default function FAQ({ items = FAQS, title = "Questions & Answers", defau
   };
 
   return (
-    <section ref={root} id="faq" className="max-w-3xl mx-auto px-5 pb-28 scroll-mt-20">
+    <section ref={root} id="faq" className="max-w-3xl mx-auto px-5 pb-16 sm:pb-24 lg:pb-28 scroll-mt-20">
       <div className="mb-8 flex items-end justify-between gap-4">
         <h2 className="dn-d font-extrabold text-3xl sm:text-5xl" aria-label={title}>
           {title.split(" ").map((w, i) => (
@@ -126,7 +127,7 @@ export default function FAQ({ items = FAQS, title = "Questions & Answers", defau
                   </button>
                 </h3>
 
-                <AnimatePresence initial={false}>
+                <AnimatePresence initial={false} onExitComplete={() => ScrollTrigger.refresh()}>
                   {isOpen && (
                     <motion.div
                       id={pid}
@@ -136,9 +137,10 @@ export default function FAQ({ items = FAQS, title = "Questions & Answers", defau
                       animate={{ height: "auto", opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
                       transition={{ duration: calm ? 0 : 0.4, ease }}
+                      onAnimationComplete={() => ScrollTrigger.refresh()}
                       className="overflow-hidden"
                     >
-                      <p className="max-w-xl pb-7 pl-[3.25rem] pr-4 text-sm leading-relaxed opacity-80 sm:pl-[3.75rem] sm:text-base">
+                      <p className="max-w-xl pb-6 sm:pb-7 pl-10 pr-2 sm:pl-[3.75rem] sm:pr-4 text-sm leading-relaxed opacity-80 sm:text-base">
                         <Words text={a} calm={calm} />
                       </p>
                     </motion.div>

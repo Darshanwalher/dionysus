@@ -17,9 +17,9 @@ export default function Meetings() {
   });
 
   return (
-    <section ref={root} id="meetings" className="max-w-6xl mx-auto px-5 pb-28 scroll-mt-20">
+    <section ref={root} id="meetings" className="max-w-6xl mx-auto px-5 pb-16 sm:pb-24 lg:pb-28 scroll-mt-20">
       <Head n="04" eyebrow="Meetings" l1="Turn conversations" l2="into next steps." />
-      <div className="mt-12 grid lg:grid-cols-2 gap-12 items-center">
+      <div className="mt-10 sm:mt-12 grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
         <Bullets items={[
           "Meeting audio transcription with AssemblyAI",
           "Multi-speaker recognition and timestamps in transcripts",
@@ -27,7 +27,7 @@ export default function Meetings() {
           "Meeting pages and detail views for reviewing project discussions",
         ]} />
         <div className="meet-wrap">
-          <div className="meet-card rounded-3xl p-7 shadow-sm space-y-4" style={{ background: INK, color: IV }}>
+          <div className="meet-card transform-gpu rounded-3xl p-5 sm:p-7 shadow-sm space-y-4" style={{ background: INK, color: IV }}>
             <div className="flex items-end gap-[3px] h-8" aria-hidden="true">
               {Array.from({ length: 28 }).map((_, i) => (
                 <span

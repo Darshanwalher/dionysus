@@ -20,8 +20,11 @@ export const FONTS = `@import url('https://fonts.googleapis.com/css2?family=Bric
 .dn ::selection { background: ${CORAL}; color: ${INK}; }
 .glass-dark { background: rgba(16,33,31,.72); border: 1px solid rgba(243,238,232,.12); }
 html.lenis, html.lenis body { height: auto; }
-.lenis.lenis-smooth { scroll-behavior: auto !important; }
+html.lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-stopped { overflow: hidden; }
+/* Promote grain overlay on landing page and disable costly full-screen blend on throttled devices */
+body::before { transform: translateZ(0); }
+html[data-perf="mid"] body::before, html[data-perf="low"] body::before, html[data-battery="true"] body::before { display: none; }
 .dn .lnk { --lnk: #FF6845; display: inline-block; opacity: .8; background-image: linear-gradient(currentColor, currentColor); background-repeat: no-repeat; background-position: 0 100%; background-size: 0% 1px; transition: background-size .35s ease, color .3s ease, opacity .3s ease, transform .3s ease; }
 .dn .lnk:hover { color: var(--lnk); opacity: 1; background-size: 100% 1px; transform: translateX(4px); }
 @media (prefers-reduced-motion: reduce) { .dn .lnk:hover { transform: none; } }

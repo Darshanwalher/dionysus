@@ -16,7 +16,7 @@ import { useLayoutEffect } from "react";
 import { useReducedMotion } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import usePerfTier from "./usePerfTier";
+import { getPerfTier } from "./usePerfTier";
 import { scrubFor } from "./useSmoothScroll";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -45,14 +45,15 @@ export function typeInto(tl, el, at = 0) {
 
 export default function useSectionAnim(ref, build) {
   const calm = useReducedMotion();
-  const tier = usePerfTier();
-  // On battery ("mid") or low-power ("low"), use clean GPU transforms instead of heavy 3D/blur
-  const lite = tier !== "high";
-  const scrub = scrubFor(tier);
 
+  // Read initial perf tier once at mount so mid-scroll FPS probe shifts don't tear down & replay settled triggers.
   useLayoutEffect(() => {
     const root = ref.current;
     if (calm || !root) return;
+
+    const tier = getPerfTier();
+    const lite = tier !== "high";
+    const scrub = scrubFor(tier);
 
     let cleanup;
     const $ = (s) => root.querySelector(s);
@@ -60,10 +61,10 @@ export default function useSectionAnim(ref, build) {
 
     const ctx = gsap.context(() => {
       $$(".reveal").forEach((el) => {
-        gsap.from(el, { yPercent: 105, duration: 0.9, ease: "power4.out", scrollTrigger: st(el, "top 92%") });
+        gsap.from(el, { yPercent: 105, duration: 0.9, ease: "power4.out", force3D: true, scrollTrigger: st(el, "top 92%") });
       });
       $$("[data-bullets]").forEach((ul) => {
-        gsap.from(ul.children, { opacity: 0, x: -14, duration: 0.5, stagger: 0.1, ease: "power2.out", scrollTrigger: st(ul, "top 88%") });
+        gsap.from(ul.children, { opacity: 0, x: -14, duration: 0.5, stagger: 0.08, ease: "power2.out", force3D: true, scrollTrigger: st(ul, "top 88%") });
       });
       cleanup = build({ gsap, ScrollTrigger, st, $, $$, countTo, typeInto, lite, scrub, tier });
     }, root);
@@ -72,5 +73,6 @@ export default function useSectionAnim(ref, build) {
       if (typeof cleanup === "function") cleanup();
       ctx.revert();
     };
-  }, [calm, lite, tier, scrub]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [calm]);
 }

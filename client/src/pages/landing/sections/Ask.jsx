@@ -16,9 +16,9 @@ export default function Ask() {
   });
 
   return (
-    <section ref={root} id="ask" className="max-w-6xl mx-auto px-5 pb-28 scroll-mt-20">
+    <section ref={root} id="ask" className="max-w-6xl mx-auto px-5 pb-16 sm:pb-24 lg:pb-28 scroll-mt-20">
       <Head n="03" eyebrow="Ask the codebase" l1="Get answers grounded" l2="in your project." />
-      <div className="mt-12 grid lg:grid-cols-2 gap-12 items-center">
+      <div className="mt-10 sm:mt-12 grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
         <div>
           <Bullets items={[
             "Ask natural-language questions about the repository",

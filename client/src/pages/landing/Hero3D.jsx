@@ -19,12 +19,12 @@ const MONO = "'IBM Plex Mono', ui-monospace, monospace";
 const HOP = 0.45; // seconds between hops of the shockwave
 
 const P = {
-  gateway: [300, 46, "api-gateway"],
-  auth: [100, 156, "auth-vault"],
-  billing: [300, 156, "billing"],
-  rag: [500, 156, "rag-engine"],
-  db: [200, 270, "postgres"],
-  vec: [400, 270, "qdrant"],
+  gateway: [300, 48, "api-gateway"],
+  auth: [115, 158, "auth-vault"],
+  billing: [300, 158, "billing"],
+  rag: [485, 158, "rag-engine"],
+  db: [200, 272, "postgres"],
+  vec: [400, 272, "qdrant"],
 };
 const ORDER = ["auth", "gateway", "rag", "billing", "db", "vec"];
 const EDGES = [
@@ -197,7 +197,7 @@ function Playground({ still, isBattery }) {
               transition={{ duration: 0.5, delay: 0.6 + i * 0.08 }}
               style={{ transformOrigin: `${x}px ${y}px`, cursor: "pointer", outline: "none" }}
             >
-              <circle cx={x} cy={y} r={24} fill="transparent" />
+              <circle cx={x} cy={y} r={28} fill="transparent" />
               {on && !still && (
                 <motion.circle
                   key={sel + id}
@@ -226,7 +226,7 @@ function Playground({ still, isBattery }) {
                 animate={{ fill: on ? INK : id === "gateway" ? CORAL : TEAL }}
                 transition={{ duration: 0.35, delay: on ? wait(dep) : 0 }}
               />
-              <text x={x} y={y - 18} textAnchor="middle" fontSize="12" fill={INK} opacity={src ? 1 : 0.7} fontWeight={src ? 600 : 400} fontFamily={MONO}>
+              <text x={x} y={y - 20} textAnchor="middle" fontSize="14.5" fill={INK} opacity={src ? 1 : 0.72} fontWeight={src ? 600 : 400} fontFamily={MONO}>
                 {label}
               </text>
             </motion.g>
@@ -293,21 +293,21 @@ export default function Hero3D({ Btn, calm, tier = "high" }) {
       className="w-full min-h-[calc(100svh-4rem)] flex flex-col justify-center"
       style={{ background: IV, color: INK }}
     >
-      <div className="w-full px-5 sm:px-10 lg:px-16 py-16 sm:py-20 grid lg:grid-cols-[1.3fr_1fr] gap-12 items-center">
+      <div className="w-full px-5 sm:px-10 lg:px-16 py-10 sm:py-16 lg:py-20 grid lg:grid-cols-[1.25fr_1fr] gap-10 lg:gap-12 items-center">
         {/* Left: text */}
         <div>
           <motion.div
             initial={{ opacity: still ? 1 : 0, y: still ? 0 : 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease }}
-            className="inline-flex items-center gap-2 px-3 py-1 rounded-full border mb-8 text-xs font-semibold"
+            className="inline-flex items-center gap-2 px-3 py-1 rounded-full border mb-6 sm:mb-8 text-[11px] sm:text-xs font-semibold"
             style={{ background: `${TEAL}10`, borderColor: `${TEAL}30`, color: TEAL }}
           >
-            <Sparkles className="h-3.5 w-3.5" style={{ color: CORAL }} />
+            <Sparkles className="h-3.5 w-3.5 shrink-0" style={{ color: CORAL }} />
             Introducing Dionysus Graph Engine 2.0
           </motion.div>
 
-          <h1 className="dn-d font-extrabold text-[2.75rem] sm:text-7xl lg:text-[5.5rem] xl:text-[6.5rem] leading-[0.95]">
+          <h1 className="dn-d font-extrabold text-[clamp(2.35rem,9vw,6.5rem)] leading-[0.95]">
             <Mask delay={0.1} still={still}>See what your code</Mask>
             <Mask delay={0.22} still={still}>
               <span className="relative inline-block" style={{ color: TEAL }}>
@@ -333,7 +333,7 @@ export default function Hero3D({ Btn, calm, tier = "high" }) {
             initial={{ opacity: still ? 0.85 : 0, y: still ? 0 : 14 }}
             animate={{ opacity: 0.85, y: 0 }}
             transition={{ duration: 0.8, delay: 0.7, ease }}
-            className="mt-10 max-w-md text-base sm:text-lg leading-relaxed"
+            className="mt-6 sm:mt-10 max-w-md text-sm sm:text-base lg:text-lg leading-relaxed"
           >
             Dionysus reads your GitHub repos and draws the exact dependency graph. Every pull request gets a risk score, and every answer cites the line it came from.
           </motion.p>
@@ -342,14 +342,14 @@ export default function Hero3D({ Btn, calm, tier = "high" }) {
             initial={{ opacity: still ? 1 : 0, y: still ? 0 : 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.9, ease }}
-            className="mt-8"
+            className="mt-6 sm:mt-8"
           >
             <Btn to="/register">Start free with GitHub</Btn>
           </motion.div>
         </div>
 
-        {/* Right: interactive playground */}
-        <div className="hidden lg:block">
+        {/* Right: interactive playground (responsive across mobile, tablet & desktop) */}
+        <div className="w-full max-w-xl mx-auto lg:max-w-none">
           <Playground still={still} isBattery={isBattery} />
         </div>
       </div>

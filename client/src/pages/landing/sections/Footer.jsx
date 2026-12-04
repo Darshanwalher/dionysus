@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { useReducedMotion } from "framer-motion";
 import useSectionAnim from "../useSectionAnim";
+import { scrollToSection } from "../useSmoothScroll";
 import { IV, TEAL, CORAL, INK, GITHUB_URL } from "../theme";
 
 const FOOTER_COLS = [
@@ -105,33 +106,47 @@ function FitText({ text, color }) {
 export default function Footer() {
   const root = useRef(null);
 
-  useSectionAnim(root, ({ gsap, st, $, $$ }) => {
+  useSectionAnim(root, ({ gsap, st, $$ }) => {
     gsap.from($$(".ft-col"), { y: 30, opacity: 0, stagger: 0.12, duration: 0.8, ease: "power3.out", scrollTrigger: st(root.current, "top 88%") });
     gsap.from($$(".ft-letter"), { yPercent: 150, stagger: 0.06, duration: 1, ease: "power4.out", scrollTrigger: st(root.current, "top 75%") });
   });
 
   return (
     <footer ref={root} className="ft overflow-hidden" style={{ background: INK, color: IV, "--lnk": CORAL }}>
-      <div className="w-full px-5 sm:px-10 lg:px-16 pt-20 pb-8">
-        <div className="grid gap-12 md:grid-cols-[1.6fr_1fr_1fr_1fr]">
-          <div className="ft-col space-y-5">
+      <div className="w-full px-5 sm:px-10 lg:px-16 pt-14 sm:pt-20 pb-8">
+        <div className="grid gap-10 sm:gap-12 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr]">
+          <div className="ft-col space-y-4 sm:space-y-5 sm:col-span-2 lg:col-span-1">
             <Link to="/" className="dn-d inline-flex items-center gap-2.5 text-2xl font-extrabold tracking-tight">
               <span className="h-8 w-8 rounded-lg grid place-items-center" style={{ background: TEAL }}>
                 <span className="h-3 w-3 rounded-full" style={{ background: CORAL }} />
               </span>
               Dionysus
             </Link>
-            <p className="text-base leading-relaxed opacity-70 max-w-sm">
+            <p className="text-sm sm:text-base leading-relaxed opacity-70 max-w-sm">
               Give your codebase a map. A workspace for understanding and improving complex projects.
             </p>
           </div>
           {FOOTER_COLS.map(([title, links]) => (
             <div key={title} className="ft-col">
-              <h4 className="dn-m text-xs uppercase tracking-widest mb-5 opacity-50">{title}</h4>
-              <ul className="space-y-3 text-base">
+              <h4 className="dn-m text-xs uppercase tracking-widest mb-4 sm:mb-5 opacity-50">{title}</h4>
+              <ul className="space-y-2.5 sm:space-y-3 text-sm sm:text-base">
                 {links.map(([label, href]) => (
                   <li key={label}>
-                    {href.startsWith("#") ? <a href={href} className="lnk">{label}</a>
+                    {href.startsWith("#") ? (
+                      <a
+                        href={href}
+                        onClick={(e) => {
+                          const target = document.querySelector(href);
+                          if (!target) return;
+                          e.preventDefault();
+                          scrollToSection(target, -72);
+                          history.replaceState(null, "", href);
+                        }}
+                        className="lnk"
+                      >
+                        {label}
+                      </a>
+                    )
                       : href.startsWith("http") ? <a href={href} target="_blank" rel="noopener noreferrer" className="lnk">{label}</a>
                       : <Link to={href} className="lnk">{label}</Link>}
                   </li>
@@ -141,11 +156,11 @@ export default function Footer() {
           ))}
         </div>
 
-        <div className="mt-16">
+        <div className="mt-12 sm:mt-16">
           <FitText text="Dionysus" color={`${TEAL}b3`} />
         </div>
 
-        <div className="pt-6 border-t flex flex-col sm:flex-row items-center justify-between gap-3 text-xs opacity-60" style={{ borderColor: `${IV}33` }}>
+        <div className="pt-6 border-t flex flex-col sm:flex-row items-center justify-between gap-3 text-xs opacity-60 text-center sm:text-left" style={{ borderColor: `${IV}33` }}>
           <span>© {new Date().getFullYear()} Dionysus Technologies Inc. All rights reserved.</span>
           <span>Features marked “On the roadmap” are planned, not yet released.</span>
         </div>

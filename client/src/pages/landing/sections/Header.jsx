@@ -17,6 +17,7 @@ import { Link } from "react-router-dom";
 import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { IV, IV2, TEAL, CORAL, INK, ease, GITHUB_URL } from "../theme";
+import { scrollToSection } from "../useSmoothScroll";
 
 const NAV = [
   ["The map", "map"],
@@ -94,8 +95,7 @@ export default function Header() {
     if (!el) return;
     e.preventDefault();
     setMenu(false);
-    const y = el.getBoundingClientRect().top + window.scrollY - 72;
-    window.scrollTo({ top: y, behavior: calm ? "auto" : "smooth" });
+    scrollToSection(el, -72, !!calm);
     history.replaceState(null, "", `#${id}`);
   };
 
@@ -153,11 +153,11 @@ export default function Header() {
             variants={list}
             initial="hidden"
             animate="show"
-            className={`mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-5 transition-[height] duration-500 ease-out motion-reduce:transition-none ${scrolled ? "h-14" : "h-16"}`}
+            className={`mx-auto flex w-full max-w-6xl items-center justify-between gap-2 sm:gap-4 px-3.5 sm:px-5 transition-[height] duration-500 ease-out motion-reduce:transition-none ${scrolled ? "h-14" : "h-16"}`}
           >
             {/* Logo */}
             <motion.div variants={item}>
-              <Link to="/" aria-label="Dionysus home" className="dn-d flex items-center gap-2.5 text-xl font-extrabold tracking-tight">
+              <Link to="/" aria-label="Dionysus home" className="dn-d flex items-center gap-2 sm:gap-2.5 text-lg sm:text-xl font-extrabold tracking-tight">
                 <motion.span
                   whileHover={calm ? undefined : { rotate: 90, scale: 1.05 }}
                   transition={{ type: "spring", stiffness: 300, damping: 18 }}
@@ -217,18 +217,18 @@ export default function Header() {
             </LayoutGroup>
 
             {/* Actions */}
-            <div className="flex items-center gap-2 sm:gap-4">
+            <div className="flex items-center gap-1.5 sm:gap-4">
               <motion.div variants={item} className="hidden lg:block">
                 <Link to="/login" className="lnk text-sm font-medium">Sign in</Link>
               </motion.div>
               <motion.div variants={item}>
                 <Link
                   to="/register"
-                  className="group inline-flex h-10 items-center gap-1.5 rounded-full px-4 text-sm font-semibold shadow-sm transition-colors duration-300 hover:bg-[#17645F] sm:px-5"
+                  className="group inline-flex h-9 sm:h-10 items-center gap-1.5 rounded-full px-3 sm:px-5 text-xs sm:text-sm font-semibold whitespace-nowrap shadow-sm transition-colors duration-300 hover:bg-[#17645F]"
                   style={{ background: INK, color: IV }}
                 >
                   Connect a repo
-                  <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  <ArrowUpRight className="h-3.5 w-3.5 sm:h-4 sm:w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                 </Link>
               </motion.div>
 
@@ -252,11 +252,12 @@ export default function Header() {
             {menu && (
               <motion.div
                 id="landing-menu"
+                data-lenis-prevent
                 initial={{ opacity: 0, y: -12, scale: 0.98 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: -8, scale: 0.98 }}
                 transition={{ duration: 0.3, ease }}
-                className="absolute left-0 right-0 top-full mt-2 origin-top overflow-hidden rounded-3xl border p-3 shadow-[0_24px_60px_-20px_rgba(16,33,31,0.4)] lg:hidden"
+                className="absolute left-0 right-0 top-full mt-2 max-h-[calc(100dvh-5.5rem)] overflow-y-auto origin-top rounded-3xl border p-3 shadow-[0_24px_60px_-20px_rgba(16,33,31,0.4)] lg:hidden"
                 style={{ background: IV2, borderColor: `${INK}14` }}
               >
                 <motion.ul
