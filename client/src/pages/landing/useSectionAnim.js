@@ -16,7 +16,7 @@ import { useLayoutEffect } from "react";
 import { useReducedMotion } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { getPerfTier } from "./usePerfTier";
+import usePerfTier from "./usePerfTier";
 import { scrubFor } from "./useSmoothScroll";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -45,15 +45,17 @@ export function typeInto(tl, el, at = 0) {
 
 export default function useSectionAnim(ref, build) {
   const calm = useReducedMotion();
+  const tier = usePerfTier();
+  // Rebuild only when crossing the high/lite boundary (battery reading, charger plug).
+  // Ignore mid ↔ low so a later fps probe does not replay every section.
+  const liteKey = tier === "high" ? "high" : "lite";
 
-  // Read initial perf tier once at mount so mid-scroll FPS probe shifts don't tear down & replay settled triggers.
   useLayoutEffect(() => {
     const root = ref.current;
     if (calm || !root) return;
 
-    const tier = getPerfTier();
-    const lite = tier !== "high";
-    const scrub = scrubFor(tier);
+    const lite = liteKey !== "high";
+    const scrub = scrubFor(lite ? "mid" : "high");
 
     let cleanup;
     const $ = (s) => root.querySelector(s);
@@ -66,7 +68,7 @@ export default function useSectionAnim(ref, build) {
       $$("[data-bullets]").forEach((ul) => {
         gsap.from(ul.children, { opacity: 0, x: -14, duration: 0.5, stagger: 0.08, ease: "power2.out", force3D: true, scrollTrigger: st(ul, "top 88%") });
       });
-      cleanup = build({ gsap, ScrollTrigger, st, $, $$, countTo, typeInto, lite, scrub, tier });
+      cleanup = build({ gsap, ScrollTrigger, st, $, $$, countTo, typeInto, lite, scrub, tier: lite ? "mid" : "high" });
     }, root);
 
     return () => {
@@ -74,5 +76,5 @@ export default function useSectionAnim(ref, build) {
       ctx.revert();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [calm]);
+  }, [calm, liteKey]);
 }

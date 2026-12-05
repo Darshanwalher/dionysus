@@ -62,7 +62,7 @@ export default function Graph() {
                   animate={{ pathLength: live ? 1 : 0, opacity: live ? 1 : 0 }}
                   transition={{ duration: 0.4 }}
                 />
-                {live && !calm && (
+                {live && !calm && !lite && (
                   <circle r="4" fill={CORAL}>
                     <animateMotion dur="1.3s" repeatCount="indefinite" path={d} />
                   </circle>

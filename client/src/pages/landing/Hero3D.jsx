@@ -102,14 +102,28 @@ const Mask = ({ children, delay, still }) => (
 );
 
 function Playground({ still, isBattery }) {
+  const wrap = useRef(null);
   const [sel, setSel] = useState("auth");
-  const [auto, setAuto] = useState(!still && !isBattery);
+  const [auto, setAuto] = useState(false);
+  const [onScreen, setOnScreen] = useState(true);
 
   useEffect(() => {
-    if (!auto || still || isBattery) return;
+    if (!still && !isBattery) setAuto(true);
+  }, [still, isBattery]);
+
+  useEffect(() => {
+    const el = wrap.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([entry]) => setOnScreen(entry.isIntersecting), { threshold: 0.2 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!auto || still || isBattery || !onScreen) return;
     const t = setInterval(() => setSel((s) => ORDER[(ORDER.indexOf(s) + 1) % ORDER.length]), 4200);
     return () => clearInterval(t);
-  }, [auto, still, isBattery]);
+  }, [auto, still, isBattery, onScreen]);
 
   const pick = (id) => { setSel(id); setAuto(false); };
 
@@ -123,7 +137,7 @@ function Playground({ still, isBattery }) {
   const wait = (depth) => (still ? 0 : depth * HOP);
 
   return (
-    <div>
+    <div ref={wrap}>
       <div className="flex items-center justify-between text-[11px] mb-2" style={{ fontFamily: MONO, opacity: 0.7 }}>
         <span>Click a service to change it</span>
         {!still && (

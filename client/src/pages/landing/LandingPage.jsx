@@ -19,7 +19,7 @@ import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Hero3D from "./Hero3D";
 import useSmoothScroll from "./useSmoothScroll";
-import usePerfTier from "./usePerfTier";
+import usePerfTier, { useNativeScroll } from "./usePerfTier";
 import Cursor from "./Cursor";
 import { Btn } from "./ui";
 import { FONTS, IV, INK, CORAL } from "./theme";
@@ -42,12 +42,13 @@ import Footer from "./sections/Footer";
 
 export default function LandingPage() {
   const calm = useReducedMotion();
-  const tier = usePerfTier(); // "high" | "mid" | "low": reacts to battery and real frame rate
-  useSmoothScroll(calm, tier);
+  const tier = usePerfTier();
+  const nativeScroll = useNativeScroll();
+  useSmoothScroll(calm, tier, nativeScroll);
 
   const { scrollYProgress } = useScroll();
   const spring = useSpring(scrollYProgress, { stiffness: 180, damping: 30, restDelta: 0.001 });
-  const bar = tier === "high" ? spring : scrollYProgress;
+  const bar = tier === "high" && !nativeScroll ? spring : scrollYProgress;
 
   // Fonts and images change section heights, so recalculate every trigger once they are ready
   useEffect(() => {

@@ -5,25 +5,24 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 /*
-  Inertial scrolling on desktop wheel/trackpad. Touch keeps native momentum scrolling.
-  Lenis is driven by GSAP's ticker, so pinned sections, framer-motion's useScroll,
-  and ScrollTrigger all share the exact same smoothed scroll position.
+  Lenis only on plugged-in desktop (fine pointer). Battery and touch keep
+  native compositor scrolling so Windows CPU throttling does not hitch the page.
 
-  Scrub values are kept tight when Lenis is active so scrubbed timelines
-  don't double-lag behind Lenis's own interpolation.
+  When Lenis is on, it is driven by GSAP's ticker so pinned sections and
+  ScrollTrigger share the same smoothed scroll position.
 */
 const LERP = { high: 0.08, mid: 0.1, low: 0.14 };
 const SCRUB = { high: 0.15, mid: 0.25, low: 0.45 };
 
 let activeLenis = null;
 
-export default function useSmoothScroll(disabled = false, tier = "high") {
-  const native = tier === "low";
+export default function useSmoothScroll(disabled = false, tier = "mid", nativeScroll = true) {
+  const native = disabled || nativeScroll || tier === "low";
   const lenisRef = useRef(null);
-  const lerp = LERP[tier] ?? LERP.high;
+  const lerp = LERP[tier] ?? LERP.mid;
 
   useEffect(() => {
-    if (disabled || native) {
+    if (native) {
       activeLenis = null;
       return;
     }
@@ -43,11 +42,8 @@ export default function useSmoothScroll(disabled = false, tier = "high") {
 
     const tick = (t) => lenis.raf(t * 1000);
     gsap.ticker.add(tick);
-
-    // Lag smoothing: clamps delta time when frames drop, preventing jumpy stutter
     gsap.ticker.lagSmoothing(500, 33);
 
-    // Keep ScrollTrigger aligned when expandable sections (e.g. FAQ) change page height
     let lastHeight = document.body.scrollHeight;
     let rafId = 0;
     const ro = new ResizeObserver(() => {
@@ -69,9 +65,8 @@ export default function useSmoothScroll(disabled = false, tier = "high") {
       requestAnimationFrame(() => ScrollTrigger.refresh());
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [disabled, native]);
+  }, [native]);
 
-  // Retune glide dynamically without destroying the instance
   useEffect(() => {
     if (lenisRef.current) lenisRef.current.options.lerp = lerp;
   }, [lerp]);
@@ -103,8 +98,8 @@ export function scrollToSection(target, offset = -72, immediate = false) {
 }
 
 /**
- * ScrollTrigger `scrub` value:
- * - "high" / "mid" (Lenis active): tight catch-up (0.15 / 0.25) so scrub doesn't double-lag
- * - "low" (native scroll): 0.45 smoothing
+ * ScrollTrigger `scrub` value.
+ * Native scroll (battery / phone) uses a slightly looser catch-up so
+ * timelines do not stutter against compositor scrolling.
  */
-export const scrubFor = (tier) => SCRUB[tier] ?? SCRUB.high;
+export const scrubFor = (tier) => SCRUB[tier] ?? SCRUB.mid;

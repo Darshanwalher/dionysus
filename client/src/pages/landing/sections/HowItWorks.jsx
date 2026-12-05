@@ -48,9 +48,9 @@ export default function HowItWorks() {
       });
     });
 
-    // A pulse that keeps travelling along the line, paused when off-screen
+    // A pulse that keeps travelling along the line, paused when off-screen (desktop AC only)
     const lineWrap = $(".how-fill")?.parentElement;
-    if (lineWrap) {
+    if (lineWrap && !lite) {
       const dotTween = gsap.fromTo(
         $(".how-dot"),
         { x: 0 },
